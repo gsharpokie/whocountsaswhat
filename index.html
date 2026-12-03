@@ -120,16 +120,23 @@ a { overflow-wrap: anywhere; }
 
 /* Main landmark for screen readers; keeps the same spacing as before. */
 .wrap-main { display: grid; gap: inherit; min-width: 0; }
+
+/* accessibility helpers */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 10000; padding: .55rem .9rem; background: #111; color: #fff; border-radius: 6px; font-weight: 600; text-decoration: none; outline: 3px solid #fff; outline-offset: 0; }
+.skip-link:focus { top: .75rem; }
+main:focus { outline: none; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap">
   <header>
     <div class="kicker">By Gwen Sharp · <a href="https://x.com/gsharpokie">@gsharpokie</a></div>
     <h1>Who Counts as What?</h1>
     <p class="lede">Every U.S. census since 1790 has asked about race, and the choices have changed almost every time. Click through the years to see what the categories were, who got to decide, and why they changed. If race were a fixed, biological fact, the boxes wouldn’t keep moving.</p>
   </header>
-  <main class="wrap-main">
+  <main id="main" class="wrap-main" tabindex="-1">
 
   <section aria-labelledby="tl">
     <h2 id="tl">The census, year by year</h2>
