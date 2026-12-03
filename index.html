@@ -147,8 +147,8 @@ a { overflow-wrap: anywhere; }
         <span><span class="swatch" style="border:1.5px solid var(--gone)"></span><s>Dropped</s></span>
       </div>
       <div class="nav">
-        <button id="prev">← Earlier</button>
-        <button id="next">Later →</button>
+        <button id="prev">← Earlier census</button>
+        <button id="next">Later census →</button>
       </div>
     </article>
   </section>
@@ -174,7 +174,7 @@ a { overflow-wrap: anywhere; }
     <h3 id="src">Sources</h3>
     <ul>
       <li>U.S. Census Bureau, <a href="https://www.census.gov/data-tools/demo/race/MREAD_1790_2010.html">“Measuring Race and Ethnicity Across the Decades: 1790–2010”</a> (2015).</li>
-      <li>Original enumerator instructions for <a href="https://usa.ipums.org/usa/voliii/inst1890.shtml">1890</a>, <a href="https://usa.ipums.org/usa/voliii/inst1930.shtml">1930</a>, <a href="https://usa.ipums.org/usa/voliii/inst1940.shtml">1940</a>, and <a href="https://usa.ipums.org/usa/voliii/inst1950.shtml">1950</a>, and the <a href="https://usa.ipums.org/usa/voliii/items1980.shtml">1980 questionnaire</a>, via IPUMS USA.</li>
+      <li>Original enumerator instructions for <a href="https://usa.ipums.org/usa/voliii/inst1890.shtml" aria-label="1890 census enumerator instructions">1890</a>, <a href="https://usa.ipums.org/usa/voliii/inst1930.shtml" aria-label="1930 census enumerator instructions">1930</a>, <a href="https://usa.ipums.org/usa/voliii/inst1940.shtml" aria-label="1940 census enumerator instructions">1940</a>, and <a href="https://usa.ipums.org/usa/voliii/inst1950.shtml" aria-label="1950 census enumerator instructions">1950</a>, and the <a href="https://usa.ipums.org/usa/voliii/items1980.shtml">1980 questionnaire</a>, via IPUMS USA.</li>
       <li>Pew Research Center, <a href="https://www.pewresearch.org/race-and-ethnicity/2025/11/03/counting-race-how-the-census-measures-identity-and-what-americans-think-about-it/">“Counting Race”</a> (2025) and <a href="https://www.pewresearch.org/short-reads/2025/11/03/the-changing-categories-the-us-has-used-to-measure-race/">“The Changing Categories the U.S. Census Has Used to Measure Race”</a> (2025).</li>
       <li>U.S. Census Bureau, <a href="https://www.census.gov/newsroom/blogs/random-samplings/2021/08/improvements-to-2020-census-race-hispanic-origin-question-designs.html">“Improvements to the 2020 Census Race and Hispanic Origin Question Designs”</a> (2021).</li>
       <li>Office of Management and Budget, Directive No. 15, “Race and Ethnic Standards for Federal Statistics and Administrative Reporting” (May 12, 1977).</li>
@@ -343,7 +343,7 @@ function showPerson(i) {
     `<li><span class="y">${y}</span><div>${rec ? `<span class="rec">${rec}</span>` : `<span class="rec none">No race question</span>`}<p>${note}</p></div></li>`).join("");
 }
 
-$("years").innerHTML = STOPS.map((s, i) => `<button class="${s.who === "prop" ? "proposed" : ""}" aria-pressed="false">${s.y}</button>`).join("");
+$("years").innerHTML = STOPS.map((s, i) => `<button class="${s.who === "prop" ? "proposed" : ""}" aria-pressed="false" aria-label="${s.y} census">${s.y}</button>`).join("");
 document.querySelectorAll("#years button").forEach((b, i) => b.addEventListener("click", () => showStop(i, true)));
 $("prev").addEventListener("click", () => showStop(Math.max(0, cur - 1), true));
 $("next").addEventListener("click", () => showStop(Math.min(STOPS.length - 1, cur + 1), true));
